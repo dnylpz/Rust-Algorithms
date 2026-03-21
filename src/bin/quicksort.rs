@@ -9,14 +9,19 @@ fn generate_random_numbers(amount: i32) -> Vec<i32> {
     result
 }
 
+
 fn partition(sortable: &mut Vec<i32>, lo: usize, hi: usize) -> usize {
     let pivot = sortable[hi]; 
     let mut i = lo; 
     for j in lo..hi { 
         if sortable[j] <= pivot { 
+            // temp = 5
             let temp  = sortable[i]; 
+            // 2
             sortable[i] = sortable[j]; 
+            // 5 
             sortable[j] = temp; 
+            // 2
             i = i+1;
         }
     }
@@ -34,8 +39,8 @@ fn quicksort(sortable:  &mut Vec<i32>, lo: usize, hi: usize ) ->  &Vec<i32> {
                 quicksort(sortable, lo, 0);
                 quicksort(sortable, pi+1, hi);
             }
-            _ => {
-                quicksort(sortable, lo, pi-1);
+            _ => { 
+                quicksort(sortable, lo, pi-1); 
                 quicksort(sortable, pi+1, hi);
             }
         }
